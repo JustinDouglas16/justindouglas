@@ -6,7 +6,9 @@ dist/
 # dependencies
 node_modules/
 
-# installed agent skill
+# local agent configuration and skills
+/AGENTS.md
+/skills-lock.json
 /.agents/skills/modern-web-guidance/
 
 # logs
