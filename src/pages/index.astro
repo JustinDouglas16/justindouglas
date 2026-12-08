@@ -12,13 +12,15 @@ interface Tool {
 }
 
 // Logos are from SVGL and the Spring Boot project site.
-const toolGroups: { title: string; tools: Tool[] }[] = [
+const toolGroups: { title: string; tools: Tool[]; eagerCount?: number }[] = [
 	{
 		title: 'CMS',
+		eagerCount: 1,
 		tools: [{ name: 'WordPress', icon: 'wordpress.svg' }],
 	},
 	{
 		title: 'Frameworks & libraries',
+		eagerCount: 6,
 		tools: [
 			{ name: 'Astro', icon: 'astro-icon-light.svg', darkIcon: 'astro-icon-dark.svg' },
 			{ name: 'Laravel', icon: 'laravel.svg' },
@@ -33,8 +35,10 @@ const toolGroups: { title: string; tools: Tool[] }[] = [
 		title: 'Languages',
 		tools: [
 			{ name: 'JavaScript', icon: 'javascript.svg' },
-			{ name: 'PHP', icon: 'php.svg', darkIcon: 'php_dark.svg' },
+			{ name: 'HTML5', icon: 'html5.svg' },
 			{ name: 'CSS', icon: 'css.svg' },
+			{ name: 'PHP', icon: 'php.svg', darkIcon: 'php_dark.svg' },
+			{ name: 'Markdown', icon: 'markdown-light.svg', darkIcon: 'markdown-dark.svg' },
 			{ name: 'Java (school projects)', icon: 'java.svg' },
 		],
 	},
@@ -74,17 +78,23 @@ const toolGroups: { title: string; tools: Tool[] }[] = [
 	<section class="profile-section" aria-labelledby="tools-heading">
 		<h2 id="tools-heading">Tools and technologies</h2>
 		<div class="tool-groups">
-			{toolGroups.map(({ title, tools }) => (
+			{toolGroups.map(({ title, tools, eagerCount = 0 }) => (
 				<div class="tool-group">
 					<h3>{title}</h3>
 					<ul class="tool-list" role="list">
-						{tools.map(({ name, icon, darkIcon }) => (
+						{tools.map(({ name, icon, darkIcon }, index) => (
 							<li>
 								<picture>
 									{darkIcon && (
 										<source media="(prefers-color-scheme: dark)" srcset={`/icons/${darkIcon}`} />
 									)}
-									<img src={`/icons/${icon}`} alt="" width="20" height="20" />
+									<img
+										src={`/icons/${icon}`}
+										alt=""
+										width="20"
+										height="20"
+										loading={index < eagerCount ? 'eager' : 'lazy'}
+									/>
 								</picture>
 								{name}
 							</li>
