@@ -1,5 +1,9 @@
 ---
-import '../styles/base.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const name = 'Justin Douglas';
+const description =
+	`${name} builds websites, mostly with WordPress, and provides website and technical support to clients.`;
 
 // Tool logos are from https://svgl.app/.
 const tools = [
@@ -12,76 +16,45 @@ const tools = [
 ];
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta
-			name="description"
-			content="Justin Douglas builds websites, mostly with WordPress, and provides website and technical support to clients."
-		/>
-		<meta name="generator" content={Astro.generator} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
-			rel="stylesheet"
-		/>
-		<title>Justin Douglas</title>
-	</head>
-	<body>
-		<main>
-			<header class="intro">
-				<h1>Justin Douglas</h1>
-				<p>
-					I build websites, mostly with WordPress. I also answer clients’ technical questions and
-					help them troubleshoot issues or add new features to their sites.
-				</p>
-			</header>
+<BaseLayout title={name} description={description}>
+	<header class="intro">
+		<h1>{name}</h1>
+		<p>
+			I build websites, mostly with WordPress. I also answer clients’ technical questions and
+			help them troubleshoot issues or add new features to their sites.
+		</p>
+	</header>
 
-			<section class="profile-section" aria-labelledby="tools-heading">
-				<h2 id="tools-heading">Tools I use</h2>
-				<ul class="tool-list" role="list">
-					{tools.map(({ name, icon, darkIcon }) => (
-						<li>
-							<picture>
-								{darkIcon && (
-									<source media="(prefers-color-scheme: dark)" srcset={`/icons/${darkIcon}`} />
-								)}
-								<img src={`/icons/${icon}`} alt="" width="20" height="20" />
-							</picture>
-							{name}
-						</li>
-					))}
-				</ul>
-			</section>
+	<section class="profile-section" aria-labelledby="tools-heading">
+		<h2 id="tools-heading">Tools I use</h2>
+		<ul class="tool-list" role="list">
+			{tools.map(({ name, icon, darkIcon }) => (
+				<li>
+					<picture>
+						{darkIcon && (
+							<source media="(prefers-color-scheme: dark)" srcset={`/icons/${darkIcon}`} />
+						)}
+						<img src={`/icons/${icon}`} alt="" width="20" height="20" />
+					</picture>
+					{name}
+				</li>
+			))}
+		</ul>
+	</section>
 
-			<section class="profile-section" aria-labelledby="background-heading">
-				<h2 id="background-heading">Learning and background</h2>
-				<div class="background-copy">
-					<p>
-						In my spare time, I’m learning Laravel and Astro and building JavaScript projects with
-						React or Vue.
-					</p>
-					<p>I used Java and Spring Boot for school projects and know the basics of databases.</p>
-				</div>
-			</section>
-		</main>
-	</body>
-</html>
+	<section class="profile-section" aria-labelledby="background-heading">
+		<h2 id="background-heading">Learning and background</h2>
+		<div class="background-copy">
+			<p>
+				In my spare time, I’m learning Laravel and Astro and building JavaScript projects with
+				React or Vue.
+			</p>
+			<p>I used Java and Spring Boot for school projects and know the basics of databases.</p>
+		</div>
+	</section>
+</BaseLayout>
 
 <style>
-	main {
-		box-sizing: border-box;
-		max-inline-size: 68rem;
-		margin-inline: auto;
-		padding-inline: clamp(1.25rem, 6vw, 4rem);
-		padding-block: clamp(4rem, 13vw, 10rem) 4rem;
-	}
-
 	.intro {
 		border-block-start: 1px solid var(--color-divider);
 		padding-block-start: clamp(1.25rem, 4vw, 2.75rem);
