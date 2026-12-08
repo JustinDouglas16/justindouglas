@@ -5,14 +5,53 @@ const name = 'Justin Douglas';
 const description =
 	`${name} builds websites, mostly with WordPress, and provides website and technical support to clients.`;
 
-// Tool logos are from https://svgl.app/.
-const tools = [
-	{ name: 'WordPress', icon: 'wordpress.svg' },
-	{ name: 'Astro', icon: 'astro-icon-light.svg', darkIcon: 'astro-icon-dark.svg' },
-	{ name: 'Laravel', icon: 'laravel.svg' },
-	{ name: 'JavaScript', icon: 'javascript.svg' },
-	{ name: 'React', icon: 'react_light.svg', darkIcon: 'react_dark.svg' },
-	{ name: 'Vue', icon: 'vue.svg' },
+interface Tool {
+	name: string;
+	icon: string;
+	darkIcon?: string;
+}
+
+// Logos are from SVGL and the Spring Boot project site.
+const toolGroups: { title: string; tools: Tool[] }[] = [
+	{
+		title: 'CMS',
+		tools: [{ name: 'WordPress', icon: 'wordpress.svg' }],
+	},
+	{
+		title: 'Frameworks & libraries',
+		tools: [
+			{ name: 'Astro', icon: 'astro-icon-light.svg', darkIcon: 'astro-icon-dark.svg' },
+			{ name: 'Laravel', icon: 'laravel.svg' },
+			{ name: 'React', icon: 'react_light.svg', darkIcon: 'react_dark.svg' },
+			{ name: 'Vue', icon: 'vue.svg' },
+			{ name: 'TanStack', icon: 'tanstack_light.svg', darkIcon: 'tanstack_dark.svg' },
+			{ name: 'Spring Boot (school projects)', icon: 'spring-boot.svg' },
+		],
+	},
+	{
+		title: 'Languages',
+		tools: [
+			{ name: 'JavaScript', icon: 'javascript.svg' },
+			{ name: 'Java (school projects)', icon: 'java.svg' },
+		],
+	},
+	{
+		title: 'Hosting & cloud',
+		tools: [
+			{ name: 'Vercel', icon: 'vercel.svg', darkIcon: 'vercel_dark.svg' },
+			{ name: 'Cloudflare', icon: 'cloudflare.svg' },
+			{ name: 'Render', icon: 'render_black.svg', darkIcon: 'render_white.svg' },
+			{ name: 'Railway', icon: 'railway.svg', darkIcon: 'railway_dark.svg' },
+		],
+	},
+	{
+		title: 'AI tools',
+		tools: [
+			{ name: 'Claude', icon: 'claude-ai-icon.svg' },
+			{ name: 'Codex', icon: 'codex_light.svg', darkIcon: 'codex_dark.svg' },
+			{ name: 'Gemini', icon: 'gemini.svg' },
+		],
+	},
 ];
 ---
 
@@ -26,20 +65,27 @@ const tools = [
 	</header>
 
 	<section class="profile-section" aria-labelledby="tools-heading">
-		<h2 id="tools-heading">Tools I use</h2>
-		<ul class="tool-list" role="list">
-			{tools.map(({ name, icon, darkIcon }) => (
-				<li>
-					<picture>
-						{darkIcon && (
-							<source media="(prefers-color-scheme: dark)" srcset={`/icons/${darkIcon}`} />
-						)}
-						<img src={`/icons/${icon}`} alt="" width="20" height="20" />
-					</picture>
-					{name}
-				</li>
+		<h2 id="tools-heading">Tools and technologies</h2>
+		<div class="tool-groups">
+			{toolGroups.map(({ title, tools }) => (
+				<div class="tool-group">
+					<h3>{title}</h3>
+					<ul class="tool-list" role="list">
+						{tools.map(({ name, icon, darkIcon }) => (
+							<li>
+								<picture>
+									{darkIcon && (
+										<source media="(prefers-color-scheme: dark)" srcset={`/icons/${darkIcon}`} />
+									)}
+									<img src={`/icons/${icon}`} alt="" width="20" height="20" />
+								</picture>
+								{name}
+							</li>
+						))}
+					</ul>
+				</div>
 			))}
-		</ul>
+		</div>
 	</section>
 
 	<section class="profile-section" aria-labelledby="background-heading">
@@ -97,6 +143,17 @@ const tools = [
 		margin: 0;
 		font-size: 1rem;
 		font-weight: 650;
+	}
+
+	.tool-groups {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.tool-group h3 {
+		margin: 0 0 0.5rem;
+		font-size: 0.875rem;
+		font-weight: 600;
 	}
 
 	.tool-list {
