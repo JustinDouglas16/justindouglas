@@ -1,20 +1,27 @@
-<button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle hidden>
+<button class="theme-toggle" type="button" data-theme-toggle hidden>
 	<span class="track" aria-hidden="true"></span>
-	Dark mode
+	<span data-theme-label>Light mode</span>
 </button>
 
 <script>
 	const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+	const label = toggle?.querySelector('[data-theme-label]');
 	const colorScheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
 
-	if (toggle && colorScheme) {
+	if (toggle && label && colorScheme) {
 		const systemDark = matchMedia('(prefers-color-scheme: dark)');
 		const darkLogos = document.querySelectorAll<HTMLSourceElement>('source[data-dark-logo]');
 
 		const applyTheme = (preference: string | null) => {
 			const theme = preference === 'light' || preference === 'dark' ? preference : null;
+			const active = theme ?? (systemDark.matches ? 'dark' : 'light');
+			const currentLabel = active === 'dark' ? 'Dark mode' : 'Light mode';
+			const next = active === 'dark' ? 'light' : 'dark';
+
 			colorScheme.content = theme ?? 'light dark';
-			toggle.setAttribute('aria-pressed', String(theme ? theme === 'dark' : systemDark.matches));
+			toggle.dataset.theme = active;
+			label.textContent = currentLabel;
+			toggle.setAttribute('aria-label', `${currentLabel}. Switch to ${next} mode`);
 
 			let darkLogoMedia = systemDark.media;
 			if (theme) darkLogoMedia = theme === 'dark' ? 'all' : 'not all';
@@ -22,7 +29,7 @@
 		};
 
 		toggle.addEventListener('click', () => {
-			const next = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+			const next = toggle.dataset.theme === 'dark' ? 'light' : 'dark';
 			const system = systemDark.matches ? 'dark' : 'light';
 			const preference = next === system ? null : next;
 			applyTheme(preference);
@@ -88,7 +95,7 @@
 		background-color: currentColor;
 	}
 
-	.theme-toggle[aria-pressed='true'] .track::before {
+	.theme-toggle[data-theme='dark'] .track::before {
 		grid-column: 2;
 	}
 </style>
