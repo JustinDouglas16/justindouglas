@@ -23,6 +23,14 @@
 		--color-divider: GrayText;
 	}
 
+	:root:has(> head > meta[name='color-scheme'][content='light']) {
+		color-scheme: light;
+	}
+
+	:root:has(> head > meta[name='color-scheme'][content='dark']) {
+		color-scheme: dark;
+	}
+
 	@supports (color: light-dark(white, black)) {
 		:root {
 			--color-background: light-dark(#f7f7f2, #181b18);

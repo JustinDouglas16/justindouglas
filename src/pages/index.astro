@@ -86,7 +86,11 @@ const toolGroups: { title: string; tools: Tool[]; eagerCount?: number }[] = [
 							<li>
 								<picture>
 									{darkIcon && (
-										<source media="(prefers-color-scheme: dark)" srcset={`/icons/${darkIcon}`} />
+										<source
+											data-dark-logo
+											media="(prefers-color-scheme: dark)"
+											srcset={`/icons/${darkIcon}`}
+										/>
 									)}
 									<img
 										src={`/icons/${icon}`}
