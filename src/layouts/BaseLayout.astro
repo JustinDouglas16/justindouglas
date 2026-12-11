@@ -1,5 +1,6 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import { Font } from 'astro:assets';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import '../styles/base.css';
@@ -35,6 +36,7 @@ const { title, description } = Astro.props;
 		<Font cssVariable="--font-geist" preload={[{ subset: 'latin', style: 'normal' }]} />
 		<title>{title}</title>
 		<Analytics />
+		<SpeedInsights />
 	</head>
 	<body>
 		<header class="page-width">
