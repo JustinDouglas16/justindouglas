@@ -42,7 +42,7 @@
 	body {
 		background-color: var(--color-background);
 		color: var(--color-text);
-		font-family: Geist, system-ui, sans-serif;
+		font-family: var(--font-geist, system-ui, sans-serif);
 		line-height: 1.5;
 	}
 }
