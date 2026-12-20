@@ -75,6 +75,26 @@ const toolGroups: { title: string; tools: Tool[]; eagerCount?: number }[] = [
 		</p>
 	</header>
 
+	<section class="profile-section" aria-labelledby="projects-heading">
+		<h2 id="projects-heading">Projects</h2>
+		<div class="projects">
+			<a
+				class="project"
+				href="https://brickbreaker.justindouglas.dev/"
+				aria-labelledby="brick-breaker"
+			>
+				<div>
+					<h3 id="brick-breaker">Play Brick Breaker <span aria-hidden="true">↗</span></h3>
+					<p>
+						I built this browser game for fun. Smash your way through 30 levels and
+						chase a spot on the global leaderboard.
+					</p>
+				</div>
+				<img src="/icons/brick-breaker.svg" width="64" height="64" alt="" />
+			</a>
+		</div>
+	</section>
+
 	<section class="profile-section" aria-labelledby="tools-heading">
 		<h2 id="tools-heading">Tools and technologies</h2>
 		<div class="tool-groups">
@@ -166,9 +186,45 @@ const toolGroups: { title: string; tools: Tool[]; eagerCount?: number }[] = [
 		font-weight: 650;
 	}
 
+	.projects,
 	.tool-groups {
 		display: grid;
 		gap: 1.25rem;
+	}
+
+	.project {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: start;
+		gap: 1rem;
+		color: inherit;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+
+	.project img {
+		border-radius: 0.5rem;
+	}
+
+	.project h3 {
+		margin: 0 0 0.5rem;
+		font-size: 1.125rem;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.project h3 span {
+		display: inline-block;
+	}
+
+	.project:hover h3 {
+		text-decoration-thickness: 0.125em;
+	}
+
+	.project:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 0.375rem;
 	}
 
 	.tool-group h3 {
@@ -204,6 +260,7 @@ const toolGroups: { title: string; tools: Tool[]; eagerCount?: number }[] = [
 		object-fit: contain;
 	}
 
+	.project p,
 	.background-copy {
 		max-inline-size: 56ch;
 	}

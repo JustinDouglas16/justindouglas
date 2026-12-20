@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect x='0' y='0' width='16' height='16' fill='#171431'/>
+  <rect x='2' y='2' width='5' height='2' fill='#ff5378'/>
+  <rect x='2' y='2' width='5' height='1' fill='#ff9caf'/>
+  <rect x='9' y='2' width='5' height='2' fill='#ff5378'/>
+  <rect x='9' y='2' width='5' height='1' fill='#ff9caf'/>
+  <rect x='2' y='5' width='5' height='2' fill='#ffba40'/>
+  <rect x='2' y='5' width='5' height='1' fill='#ffe377'/>
+  <rect x='9' y='5' width='5' height='2' fill='#ffba40'/>
+  <rect x='9' y='5' width='5' height='1' fill='#ffe377'/>
+  <rect x='8' y='8' width='2' height='4' fill='#ffffff'/>
+  <rect x='7' y='9' width='4' height='2' fill='#ffffff'/>
+  <rect x='2' y='13' width='12' height='2' fill='#49c9ff'/>
+  <rect x='4' y='13' width='8' height='1' fill='#b9f6ff'/>
+  <rect x='2' y='13' width='2' height='2' fill='#ff5378'/>
+  <rect x='12' y='13' width='2' height='2' fill='#ff5378'/>
+</svg>
